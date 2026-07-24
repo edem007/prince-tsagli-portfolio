@@ -137,17 +137,22 @@ const certifications = [
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#0b0a08] text-[#ece7dc]">
+    <main className="min-h-screen overflow-hidden bg-[#080a0f] text-[#eef2f7]">
       <section className="relative isolate px-5 pb-16 pt-6 sm:px-8 lg:px-10">
-        {/* Ambient glow keyed to the accent — quiet, not busy */}
-        <div
-          aria-hidden
-          className="absolute inset-0 -z-10 bg-[radial-gradient(60%_50%_at_75%_8%,rgba(212,162,78,0.09),transparent_65%),radial-gradient(45%_40%_at_10%_90%,rgba(212,162,78,0.05),transparent_60%)]"
+        <Image
+          src="/ai-command-cockpit.png"
+          alt=""
+          fill
+          priority
+          className="absolute inset-0 -z-20 object-cover object-center opacity-70"
+          sizes="100vw"
         />
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,10,15,0.96)_0%,rgba(8,10,15,0.8)_42%,rgba(8,10,15,0.3)_100%)]" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-44 bg-gradient-to-t from-[#080a0f] to-transparent" />
 
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-white/10 bg-white/[0.03] px-4 py-2.5 backdrop-blur-xl">
+        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-white/10 bg-black/30 px-4 py-2.5 backdrop-blur-xl">
           <a href="#top" className="flex items-center gap-3">
-            <span className="relative grid size-9 place-items-center overflow-hidden rounded-full ring-1 ring-[#d4a24e]/50">
+            <span className="relative grid size-9 place-items-center overflow-hidden rounded-full ring-1 ring-[#67e8f9]/45">
               <Image
                 src="/prince-headshot.jpg"
                 alt="Prince Tsagli Jr."
@@ -182,15 +187,15 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
-            <div className="mb-7 inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#d4a24e]">
-              <span className="h-px w-8 bg-[#d4a24e]/60" aria-hidden />
+            <div className="mb-7 inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#67e8f9]">
+              <span className="h-px w-8 bg-[#67e8f9]/60" aria-hidden />
               AI Transformation Operator-Builder
             </div>
             <h1 className="max-w-2xl text-[2.6rem] font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.4rem]">
               The operating layer where enterprise AI becomes{" "}
-              <span className="text-[#e8bd6d]">measurable work</span>.
+              <span className="text-[#a5f3fc]">measurable work</span>.
             </h1>
-            <p className="mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-[#ece7dc]/60">
+            <p className="mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-[#eef2f7]/65">
               Strategic sales planning leader at AT&T with an MBA, 10+ years across enterprise operations, forecasting,
               transformation, and a growing portfolio of AI systems that connect governance, adoption, automation, and
               executive decision support.
