@@ -23,8 +23,8 @@ import {
 
 const proofMetrics = [
   { value: "10+", label: "years enterprise ops, planning, and execution" },
-  { value: "5", label: "AI systems and proof-of-work assets shipped" },
-  { value: "4", label: "proof lanes across transformation, automation, product, and strategy" },
+  { value: "9", label: "AI systems and proof-of-work assets shipped" },
+  { value: "8", label: "proof lanes across transformation, automation, product, and strategy" },
 ];
 
 const transformationStack = [
@@ -74,6 +74,34 @@ const caseStudies = [
     detail:
       "A consumer AI product concept built with an AI-assisted software workflow, showing product sense, rapid prototyping, and shipping muscle.",
   },
+  {
+    title: "NexLev Engine",
+    status: "Agentic AI system",
+    signal: "Python, Claude, Flask, SQLite, multi-tenant automation",
+    detail:
+      "An autonomous career-deliverables engine that turns a website form submission into a complete client package: a 7-stage AI pipeline with a human approval gate, self-healing reliability, live observability, and white-label multi-tenancy. Production-verified end-to-end at nexlev.co.",
+  },
+  {
+    title: "PRINCE OS",
+    status: "Founder operating system",
+    signal: "Next.js, TypeScript, Supabase, Tailwind, React Three Fiber",
+    detail:
+      "A personal economic value command center that connects goals, financial signal, and execution into one production operating dashboard, with versioned database migrations, RLS tests, and disciplined verification. Live at princeos.net.",
+  },
+  {
+    title: "System Performance Doctor",
+    status: "Codex-built agent plugin",
+    signal: "Codex, agent skills, Windows diagnostics, scoped remediation",
+    detail:
+      "An AI agent plugin that collects a read-only Windows performance baseline, ranks likely bottlenecks, recommends scoped fixes, and verifies improvements without weakening security or making blind destructive changes.",
+  },
+  {
+    title: "Social Proof Product Analyst",
+    status: "Codex-built agent plugin",
+    signal: "Codex, MCP server, Reddit + YouTube + Bluesky, decision science",
+    detail:
+      "An AI agent plugin with its own MCP server that turns social opinions into defensible product decisions: separates claims from sentiment, then compares products using WSM, TOPSIS, AHP, fit-for-purpose, and economic-value analysis.",
+  },
 ];
 
 const weeklySignal = [
@@ -92,6 +120,9 @@ const dashboardSignals = [
 const proofShelf = [
   "Career Compound Engine: Claude, n8n, Notion, Airtable, Gmail, and weekly AI hiring-market signal automation.",
   "TYS Table: AI-assisted product development using Next.js, TypeScript, Supabase, Claude, and Vercel.",
+  "NexLev Engine: an autonomous, self-healing AI pipeline that delivers complete career packages with a human approval gate.",
+  "PRINCE OS: a production founder operating system tracking personal economic value with Next.js, Supabase, and 3D visualization.",
+  "Agent plugin lab: Codex-built plugins including System Performance Doctor and Social Proof Product Analyst, with custom skills and MCP servers.",
   "Enterprise AI transformation artifacts: PMO, governance, adoption, forecasting, and executive decision-support systems.",
   "Public portfolio layer: curated proof that connects AI tooling to business outcomes and operating rhythm.",
 ];
@@ -122,8 +153,14 @@ export default function Home() {
 
         <nav className="mx-auto flex max-w-7xl items-center justify-between gap-4 rounded-full border border-white/12 bg-black/30 px-4 py-3 backdrop-blur-xl">
           <a href="#top" className="flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-full bg-white text-sm font-black text-[#080a0f]">
-              PT
+            <span className="relative grid size-9 place-items-center overflow-hidden rounded-full border border-white/25 bg-white">
+              <Image
+                src="/prince-headshot.jpg"
+                alt="Prince Tsagli Jr."
+                width={36}
+                height={36}
+                className="size-9 rounded-full object-cover"
+              />
             </span>
             <span className="hidden text-sm font-semibold tracking-wide text-white/88 sm:inline">
               Prince Tsagli Jr.
@@ -180,14 +217,31 @@ export default function Home() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.18, duration: 0.7, ease: "easeOut" }}
-            className="grid gap-3 sm:grid-cols-3 lg:grid-cols-1"
+            className="grid gap-3"
           >
-            {proofMetrics.map((metric) => (
-              <div key={metric.label} className="metric-panel">
-                <span>{metric.value}</span>
-                <p>{metric.label}</p>
+            <div className="portrait-panel">
+              <Image
+                src="/prince-headshot.jpg"
+                alt="Portrait of Prince Tsagli Jr."
+                width={420}
+                height={420}
+                priority
+                className="portrait-image"
+              />
+              <div className="portrait-fade" />
+              <div className="portrait-caption">
+                <span>Prince Tsagli Jr.</span>
+                <p>Operator-builder | AT&T Business | MBA</p>
               </div>
-            ))}
+            </div>
+            <div className="grid gap-3 sm:grid-cols-3">
+              {proofMetrics.map((metric) => (
+                <div key={metric.label} className="metric-panel">
+                  <span>{metric.value}</span>
+                  <p>{metric.label}</p>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </section>
