@@ -227,7 +227,6 @@ export default function Home() {
                 priority
                 className="portrait-image"
               />
-              <div className="portrait-fade" />
               <div className="portrait-caption">
                 <span>Prince Tsagli Jr.</span>
                 <p>Operator-builder · AT&T Business · MBA</p>

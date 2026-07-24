@@ -126,17 +126,9 @@ a {
 
 .portrait-panel {
   position: relative;
-  overflow: hidden;
-  max-width: 330px;
+  max-width: 360px;
   justify-self: center;
-  border: 1px solid var(--line-strong);
-  border-radius: 20px;
-  background: rgba(3, 7, 18, 0.6);
-  backdrop-filter: blur(18px);
-  box-shadow:
-    0 0 0 1px rgba(103, 232, 249, 0.1),
-    0 30px 80px -30px rgba(103, 232, 249, 0.22),
-    0 20px 50px -20px rgba(0, 0, 0, 0.8);
+  padding-bottom: 0.25rem;
 }
 
 @media (min-width: 1024px) {
@@ -145,50 +137,67 @@ a {
   }
 }
 
+/* Soft cyan ambience behind the portrait so it sits in the scene */
+.portrait-panel::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  background: radial-gradient(
+    55% 55% at 50% 42%,
+    rgba(103, 232, 249, 0.14),
+    rgba(103, 232, 249, 0.05) 55%,
+    transparent 75%
+  );
+  pointer-events: none;
+}
+
 .portrait-image {
+  position: relative;
   display: block;
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  filter: saturate(0.92) contrast(1.02);
-}
-
-.portrait-fade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(8, 10, 15, 0) 55%,
-    rgba(8, 10, 15, 0.55) 82%,
-    rgba(8, 10, 15, 0.92) 100%
+  /* Melt the edges into the page background — no frame, no box */
+  -webkit-mask-image: radial-gradient(
+    92% 92% at 50% 42%,
+    #000 46%,
+    rgba(0, 0, 0, 0.85) 58%,
+    transparent 76%
   );
-  pointer-events: none;
+  mask-image: radial-gradient(
+    92% 92% at 50% 42%,
+    #000 46%,
+    rgba(0, 0, 0, 0.85) 58%,
+    transparent 76%
+  );
+  /* Cool the warm photo tones toward the site's palette */
+  filter: saturate(0.8) contrast(1.05) brightness(0.98);
 }
 
 .portrait-caption {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  padding: 1rem 1.15rem;
+  position: relative;
+  margin-top: -1.75rem;
+  text-align: center;
 }
 
 .portrait-caption span {
   display: block;
   color: #fff;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.2;
+  text-shadow: 0 2px 18px rgba(8, 10, 15, 0.9);
 }
 
 .portrait-caption p {
-  margin: 0.25rem 0 0;
+  margin: 0.35rem 0 0;
   color: var(--accent-bright);
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   line-height: 1.4;
 }
