@@ -137,17 +137,26 @@ a {
   }
 }
 
-/* Soft cyan ambience behind the portrait so it sits in the scene */
+/* Large dark pool behind the portrait: dims the busy hero art in that
+   zone so the photo's own fade has a seamless dark field to melt into. */
 .portrait-panel::before {
   content: "";
   position: absolute;
-  inset: -12%;
-  background: radial-gradient(
-    55% 55% at 50% 42%,
-    rgba(103, 232, 249, 0.14),
-    rgba(103, 232, 249, 0.05) 55%,
-    transparent 75%
-  );
+  inset: -35%;
+  background:
+    radial-gradient(
+      58% 58% at 50% 42%,
+      rgba(103, 232, 249, 0.1),
+      rgba(103, 232, 249, 0.03) 50%,
+      transparent 70%
+    ),
+    radial-gradient(
+      62% 62% at 50% 44%,
+      #080a0f 34%,
+      rgba(8, 10, 15, 0.92) 52%,
+      rgba(8, 10, 15, 0.55) 66%,
+      transparent 82%
+    );
   pointer-events: none;
 }
 
@@ -158,21 +167,23 @@ a {
   height: auto;
   aspect-ratio: 1 / 1;
   object-fit: cover;
-  /* Melt the edges into the page background — no frame, no box */
-  -webkit-mask-image: radial-gradient(
-    92% 92% at 50% 42%,
-    #000 46%,
-    rgba(0, 0, 0, 0.85) 58%,
-    transparent 76%
-  );
-  mask-image: radial-gradient(
-    92% 92% at 50% 42%,
-    #000 46%,
-    rgba(0, 0, 0, 0.85) 58%,
-    transparent 76%
-  );
   /* Cool the warm photo tones toward the site's palette */
-  filter: saturate(0.8) contrast(1.05) brightness(0.98);
+  filter: saturate(0.78) contrast(1.05) brightness(0.96);
+}
+
+/* Painted vignette (plain gradients — survives any build/browser):
+   dissolves the photo's edges into the dark pool behind it. */
+.portrait-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    88% 88% at 50% 40%,
+    transparent 34%,
+    rgba(8, 10, 15, 0.35) 52%,
+    rgba(8, 10, 15, 0.8) 66%,
+    #080a0f 80%
+  );
 }
 
 .portrait-caption {
