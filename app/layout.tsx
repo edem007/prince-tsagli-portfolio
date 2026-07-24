@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://prince-tsagli-portfolio.vercel.app"),
+  metadataBase: new URL("https://princetsagli.com"),
   title: {
     default: "Prince Tsagli Jr. | AI Transformation Operator-Builder",
     template: "%s | Prince Tsagli Jr.",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     title: "Prince Tsagli Jr. | AI Transformation Operator-Builder",
     description:
       "Enterprise AI transformation, strategic operations, automation systems, market signal intelligence, and operating dashboard proof.",
-    url: "https://prince-tsagli-portfolio.vercel.app",
+    url: "https://princetsagli.com",
     siteName: "Prince Tsagli Jr.",
     images: [
       {
