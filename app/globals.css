@@ -126,7 +126,7 @@ a {
 
 .portrait-panel {
   position: relative;
-  max-width: 360px;
+  max-width: 420px;
   justify-self: center;
   padding-bottom: 0.25rem;
 }
@@ -142,20 +142,20 @@ a {
 .portrait-panel::before {
   content: "";
   position: absolute;
-  inset: -35%;
+  inset: -45%;
   background:
     radial-gradient(
       58% 58% at 50% 42%,
-      rgba(103, 232, 249, 0.1),
+      rgba(103, 232, 249, 0.09),
       rgba(103, 232, 249, 0.03) 50%,
       transparent 70%
     ),
     radial-gradient(
-      62% 62% at 50% 44%,
-      #080a0f 34%,
-      rgba(8, 10, 15, 0.92) 52%,
-      rgba(8, 10, 15, 0.55) 66%,
-      transparent 82%
+      55% 55% at 50% 44%,
+      #080a0f 38%,
+      rgba(8, 10, 15, 0.94) 56%,
+      rgba(8, 10, 15, 0.6) 70%,
+      transparent 85%
     );
   pointer-events: none;
 }
@@ -177,18 +177,20 @@ a {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* Fully opaque well inside every edge of the square — no side of the
+     photo ever reads as a straight line. Only the face/shoulders show. */
   background: radial-gradient(
-    88% 88% at 50% 40%,
-    transparent 34%,
-    rgba(8, 10, 15, 0.35) 52%,
-    rgba(8, 10, 15, 0.8) 66%,
-    #080a0f 80%
+    85% 85% at 50% 40%,
+    transparent 26%,
+    rgba(8, 10, 15, 0.45) 42%,
+    rgba(8, 10, 15, 0.88) 56%,
+    #080a0f 68%
   );
 }
 
 .portrait-caption {
   position: relative;
-  margin-top: -1.75rem;
+  margin-top: -3.25rem;
   text-align: center;
 }
 
