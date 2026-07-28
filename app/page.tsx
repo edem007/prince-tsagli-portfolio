@@ -229,14 +229,14 @@ export default function Home() {
           >
             <div className="portrait-panel">
               <Image
-                src="/prince-headshot.jpg"
+                src="/prince-cutout.png"
                 alt="Portrait of Prince Tsagli Jr."
                 width={420}
                 height={420}
                 priority
                 className="portrait-image"
               />
-              <div className="portrait-vignette" />
+              <div className="portrait-ground" />
               <div className="portrait-caption">
                 <span>Prince Tsagli Jr.</span>
                 <p>Operator-builder · AT&T Business · MBA</p>
