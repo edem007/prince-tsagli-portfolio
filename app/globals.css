@@ -402,10 +402,29 @@ a {
 }
 
 .case-detail {
-  margin: 0;
+  margin: 0 0 1.25rem;
   color: var(--text-muted);
   font-size: 0.9375rem;
   line-height: 1.7;
+}
+
+.case-metric {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin: auto 0 0;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--line-strong);
+  color: var(--accent);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.case-metric svg {
+  flex: 0 0 auto;
+  align-self: center;
 }
 
 /* ── Rows ────────────────────────────────────────── */

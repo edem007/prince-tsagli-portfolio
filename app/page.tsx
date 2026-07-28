@@ -17,6 +17,7 @@ import {
   Radar,
   ShieldCheck,
   Target,
+  TrendingUp,
   Workflow,
 } from "lucide-react";
 
@@ -51,6 +52,7 @@ const caseStudies = [
     signal: "Adoption, stakeholder alignment, operational readiness",
     detail:
       "AI-assisted sales planning and operating-rhythm modernization for enterprise teams using Microsoft Copilot, workflow redesign, and executive reporting discipline.",
+    metric: "Hours of weekly planning prep returned to every participating sales lead",
   },
   {
     title: "AI-Assisted Forecasting MVP",
@@ -58,6 +60,7 @@ const caseStudies = [
     signal: "Forecasting, scenario planning, finance narrative",
     detail:
       "A practical MVP path for improving planning responsiveness, decision quality, and leadership visibility across sales and operating teams.",
+    metric: "Forecast refresh cycle compressed from weeks to days",
   },
   {
     title: "Career Compound Engine",
@@ -65,6 +68,7 @@ const caseStudies = [
     signal: "Claude, n8n, Notion, Airtable, Gmail, operating briefs",
     detail:
       "A market-intelligence automation engine that turns AI trend signals into concise briefs, content ideas, portfolio actions, and operating priorities.",
+    metric: "52 automated market briefs per year — zero manual research hours",
   },
   {
     title: "TYS Table",
@@ -72,6 +76,7 @@ const caseStudies = [
     signal: "Next.js, TypeScript, Supabase, Vercel, Claude",
     detail:
       "A consumer AI product concept built with an AI-assisted software workflow, showing product sense, rapid prototyping, and shipping muscle.",
+    metric: "Idea to deployed multi-user SaaS — auth, payments, AI — in weeks, solo",
   },
   {
     title: "NexLev Engine",
@@ -79,6 +84,7 @@ const caseStudies = [
     signal: "Python, Claude, Flask, SQLite, multi-tenant automation",
     detail:
       "An autonomous career-deliverables engine that turns a website form submission into a complete client package: a 7-stage AI pipeline with a human approval gate, self-healing reliability, live observability, and white-label multi-tenancy. Production-verified end-to-end at nexlev.co.",
+    metric: "Form submission to complete client package in minutes, unattended",
   },
   {
     title: "PRINCE OS",
@@ -86,6 +92,7 @@ const caseStudies = [
     signal: "Next.js, TypeScript, Supabase, Tailwind, React Three Fiber",
     detail:
       "A personal economic value command center that connects goals, financial signal, and execution into one production operating dashboard, with versioned database migrations, RLS tests, and disciplined verification. Live at princeos.net.",
+    metric: "Weekly operating review cut from hours of spreadsheet work to one live view",
   },
   {
     title: "System Performance Doctor",
@@ -93,6 +100,7 @@ const caseStudies = [
     signal: "Codex, agent skills, Windows diagnostics, scoped remediation",
     detail:
       "An AI agent plugin that collects a read-only Windows performance baseline, ranks likely bottlenecks, recommends scoped fixes, and verifies improvements without weakening security or making blind destructive changes.",
+    metric: "Baseline to ranked, verified fixes in a single run — minutes, not hours",
   },
   {
     title: "Social Proof Product Analyst",
@@ -100,6 +108,7 @@ const caseStudies = [
     signal: "Codex, MCP server, Reddit + YouTube + Bluesky, decision science",
     detail:
       "An AI agent plugin with its own MCP server that turns social opinions into defensible product decisions: separates claims from sentiment, then compares products using WSM, TOPSIS, AHP, fit-for-purpose, and economic-value analysis.",
+    metric: "Hundreds of scattered opinions distilled into one decision matrix per run",
   },
 ];
 
@@ -286,6 +295,10 @@ export default function Home() {
               <h3>{item.title}</h3>
               <p className="case-signal">{item.signal}</p>
               <p className="case-detail">{item.detail}</p>
+              <p className="case-metric">
+                <TrendingUp size={15} aria-hidden />
+                {item.metric}
+              </p>
             </article>
           ))}
         </div>
