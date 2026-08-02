@@ -1,420 +1,199 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "motion/react";
 import {
-  ArrowUpRight,
-  BadgeCheck,
-  BarChart3,
-  Brain,
-  BriefcaseBusiness,
-  CalendarClock,
-  CheckCircle2,
-  Code2,
-  FileText,
-  Layers3,
-  Mail,
-  Radar,
-  ShieldCheck,
-  Target,
-  TrendingUp,
-  Workflow,
+  ArrowRight, ArrowUpRight, BadgeCheck, Bot, Building2, CheckCircle2, Code2,
+  ExternalLink, FileCheck2, GraduationCap, Layers3, Mail, MapPin,
+  Network, Radar, ShieldCheck, Sparkles, Target, TrendingUp, Wrench,
 } from "lucide-react";
-
-const proofMetrics = [
-  { value: "10+", label: "years enterprise ops, planning, and execution" },
-  { value: "9", label: "AI systems and proof-of-work assets shipped" },
-  { value: "8", label: "proof lanes across transformation, automation, product, and strategy" },
-];
-
-const transformationStack = [
-  {
-    icon: Brain,
-    title: "AI Transformation PM",
-    text: "Turns AI opportunities into governed roadmaps, rollout plans, adoption metrics, and executive-ready decisions.",
-  },
-  {
-    icon: Workflow,
-    title: "Workflow Intelligence",
-    text: "Builds automations across n8n, Claude, Notion, Airtable, Gmail, Supabase, Vercel, and modern AI tooling.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Governance + ROI",
-    text: "Frames AI work through use-case intake, risk tiers, benefits realization, adoption scorecards, and operating cadence.",
-  },
-];
-
-const caseStudies = [
-  {
-    title: "Enterprise Copilot Enablement",
-    status: "Transformation proof",
-    signal: "Adoption, stakeholder alignment, operational readiness",
-    detail:
-      "AI-assisted sales planning and operating-rhythm modernization for enterprise teams using Microsoft Copilot, workflow redesign, and executive reporting discipline.",
-    metric: "Hours of weekly planning prep returned to every participating sales lead",
-  },
-  {
-    title: "AI-Assisted Forecasting MVP",
-    status: "Executive decision system",
-    signal: "Forecasting, scenario planning, finance narrative",
-    detail:
-      "A practical MVP path for improving planning responsiveness, decision quality, and leadership visibility across sales and operating teams.",
-    metric: "Forecast refresh cycle compressed from weeks to days",
-  },
-  {
-    title: "Career Compound Engine",
-    status: "Live automation system",
-    signal: "Claude, n8n, Notion, Airtable, Gmail, operating briefs",
-    detail:
-      "A market-intelligence automation engine that turns AI trend signals into concise briefs, content ideas, portfolio actions, and operating priorities.",
-    metric: "52 automated market briefs per year — zero manual research hours",
-  },
-  {
-    title: "TYS Table",
-    status: "AI-native product build",
-    signal: "Next.js, TypeScript, Supabase, Vercel, Claude",
-    detail:
-      "A consumer AI product concept built with an AI-assisted software workflow, showing product sense, rapid prototyping, and shipping muscle.",
-    metric: "Idea to deployed multi-user SaaS — auth, payments, AI — in weeks, solo",
-  },
-  {
-    title: "NexLev Engine",
-    status: "Agentic AI system",
-    signal: "Python, Claude, Flask, SQLite, multi-tenant automation",
-    detail:
-      "An autonomous career-deliverables engine that turns a website form submission into a complete client package: a 7-stage AI pipeline with a human approval gate, self-healing reliability, live observability, and white-label multi-tenancy. Production-verified end-to-end at nexlev.co.",
-    metric: "Form submission to complete client package in minutes, unattended",
-  },
-  {
-    title: "PRINCE OS",
-    status: "Founder operating system",
-    signal: "Next.js, TypeScript, Supabase, Tailwind, React Three Fiber",
-    detail:
-      "A personal economic value command center that connects goals, financial signal, and execution into one production operating dashboard, with versioned database migrations, RLS tests, and disciplined verification. Live at princeos.net.",
-    metric: "Weekly operating review cut from hours of spreadsheet work to one live view",
-  },
-  {
-    title: "System Performance Doctor",
-    status: "Codex-built agent plugin",
-    signal: "Codex, agent skills, Windows diagnostics, scoped remediation",
-    detail:
-      "An AI agent plugin that collects a read-only Windows performance baseline, ranks likely bottlenecks, recommends scoped fixes, and verifies improvements without weakening security or making blind destructive changes.",
-    metric: "Baseline to ranked, verified fixes in a single run — minutes, not hours",
-  },
-  {
-    title: "Social Proof Product Analyst",
-    status: "Codex-built agent plugin",
-    signal: "Codex, MCP server, Reddit + YouTube + Bluesky, decision science",
-    detail:
-      "An AI agent plugin with its own MCP server that turns social opinions into defensible product decisions: separates claims from sentiment, then compares products using WSM, TOPSIS, AHP, fit-for-purpose, and economic-value analysis.",
-    metric: "Hundreds of scattered opinions distilled into one decision matrix per run",
-  },
-];
-
-const weeklySignal = [
-  "Tracks enterprise AI adoption patterns, governance themes, market shifts, and workflow automation signals.",
-  "Translates research into concise executive briefs, content ideas, project priorities, and proof-of-work actions.",
-  "Keeps the operating narrative focused on AI transformation, measurable adoption, and business decision support.",
-];
-
-const dashboardSignals = [
-  { label: "Governance layer", value: "Intake → risk → rollout", tone: "Reusable enterprise AI operating model" },
-  { label: "Adoption layer", value: "Scorecards + cadence", tone: "Measures behavior change and usage quality" },
-  { label: "Automation layer", value: "Claude + n8n", tone: "Turns signal into repeatable action" },
-  { label: "Executive layer", value: "Briefs + decisions", tone: "Makes AI progress visible to leadership" },
-];
-
-const proofShelf = [
-  "Career Compound Engine: Claude, n8n, Notion, Airtable, Gmail, and weekly AI hiring-market signal automation.",
-  "TYS Table: AI-assisted product development using Next.js, TypeScript, Supabase, Claude, and Vercel.",
-  "NexLev Engine: an autonomous, self-healing AI pipeline that delivers complete career packages with a human approval gate.",
-  "PRINCE OS: a production founder operating system tracking personal economic value with Next.js, Supabase, and 3D visualization.",
-  "Agent plugin lab: Codex-built plugins including System Performance Doctor and Social Proof Product Analyst, with custom skills and MCP servers.",
-  "Enterprise AI transformation artifacts: PMO, governance, adoption, forecasting, and executive decision-support systems.",
-  "Public portfolio layer: curated proof that connects AI tooling to business outcomes and operating rhythm.",
-];
-
-const certifications = [
-  "SAFe 6 Scrum Master",
-  "Microsoft 365 Copilot for Work",
-  "Extend Microsoft 365 Copilot with AI Agents",
-  "Agentic AI systems",
-  "n8n automation for analytics and reporting",
-  "CertNexus AI/ML business problem solving",
-];
+import {
+  capabilityMatrix, coreCompetencies, credentials, enterpriseAgents, enterpriseImpact,
+  experience, operatingModel, outcomes, roleLanes, systems,
+} from "./portfolio-data";
 
 export default function Home() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#080a0f] text-[#eef2f7]">
-      <section className="relative isolate px-5 pb-16 pt-6 sm:px-8 lg:px-10">
-        <Image
-          src="/ai-command-cockpit.png"
-          alt=""
-          fill
-          priority
-          className="absolute inset-0 -z-20 object-cover object-center opacity-70"
-          sizes="100vw"
-        />
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,10,15,0.96)_0%,rgba(8,10,15,0.8)_42%,rgba(8,10,15,0.3)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 -z-10 h-44 bg-gradient-to-t from-[#080a0f] to-transparent" />
-
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-full border border-white/10 bg-black/30 px-4 py-2.5 backdrop-blur-xl">
-          <a href="#top" className="flex items-center gap-3">
-            <span className="relative grid size-9 place-items-center overflow-hidden rounded-full ring-1 ring-[#67e8f9]/45">
-              <Image
-                src="/prince-headshot.jpg"
-                alt="Prince Tsagli Jr."
-                width={36}
-                height={36}
-                className="size-9 rounded-full object-cover"
-              />
-            </span>
-            <span className="hidden text-sm font-medium tracking-tight text-white/90 sm:inline">
-              Prince Tsagli Jr.
-            </span>
+    <main id="top">
+      <section className="hero-shell">
+        <Image src="/ai-command-cockpit.png" alt="" fill priority className="hero-backdrop" sizes="100vw" />
+        <div className="hero-scrim" />
+        <nav className="site-nav" aria-label="Primary navigation">
+          <a className="identity" href="#top" aria-label="Prince Tsagli Jr. — home">
+            <Image src="/prince-headshot.jpg" alt="Prince Tsagli Jr." width={40} height={40} className="nav-avatar" />
+            <span><strong>Prince Tsagli Jr.</strong><small>AI operator-builder</small></span>
           </a>
-          <div className="flex items-center gap-1.5">
-            <a className="icon-link" href="https://www.linkedin.com/in/prince-tsagli-mba-a1087335/" target="_blank">
-              <BriefcaseBusiness size={17} />
-              <span className="sr-only">LinkedIn</span>
-            </a>
-            <a className="icon-link" href="https://github.com/edem007" target="_blank">
-              <Code2 size={17} />
-              <span className="sr-only">GitHub</span>
-            </a>
-            <a className="icon-link" href="mailto:edem07@gmail.com">
-              <Mail size={17} />
-              <span className="sr-only">Email</span>
-            </a>
+          <div className="nav-links">
+            <a href="#enterprise-ai">Enterprise AI</a><a href="#systems">Systems</a><a href="#work">Work</a><a href="#method">Method</a><a href="#credentials">Credentials</a>
           </div>
+          <a className="nav-contact" href="mailto:edem07@gmail.com">Let&apos;s talk <ArrowUpRight size={15} /></a>
         </nav>
 
-        <div id="top" className="mx-auto grid max-w-6xl gap-12 pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:pt-24">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-          >
-            <div className="mb-7 inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#67e8f9]">
-              <span className="h-px w-8 bg-[#67e8f9]/60" aria-hidden />
-              AI Transformation Operator-Builder
+        <div className="hero-grid">
+          <div className="hero-copy">
+            <div className="eyebrow"><span className="status-dot" /> Irving / Dallas, Texas · Open to AI leadership roles</div>
+            <h1>I turn operational complexity into <em>AI systems people can trust.</em></h1>
+            <p className="hero-lede">Lead Strategic Sales Planning Manager and AI transformation leader. Six Copilot Studio agents deployed at AT&amp;T—$550.8K in annual cost avoidance—alongside a personally shipped portfolio of agentic workflows, decision systems, and AI-enabled products.</p>
+            <div className="hero-actions">
+              <a className="primary-action" href="#enterprise-ai">Review the proof <ArrowRight size={17} /></a>
+              <a className="secondary-action" href="https://www.linkedin.com/in/prince-tsagli-mba-a1087335/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={16} /></a>
+              <a className="icon-action" href="https://github.com/edem007" target="_blank" rel="noreferrer"><Code2 size={18} /><span className="sr-only">GitHub profile</span></a>
             </div>
-            <h1 className="max-w-2xl text-[2.6rem] font-bold leading-[1.08] tracking-[-0.03em] text-white sm:text-5xl lg:text-[3.4rem]">
-              The operating layer where enterprise AI becomes{" "}
-              <span className="text-[#a5f3fc]">measurable work</span>.
-            </h1>
-            <p className="mt-7 max-w-xl text-[1.0625rem] leading-relaxed text-[#eef2f7]/65">
-              Strategic sales planning leader at AT&T with an MBA, 10+ years across enterprise operations, forecasting,
-              transformation, and a growing portfolio of AI systems that connect governance, adoption, automation, and
-              executive decision support.
-            </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <a className="primary-action" href="#proof">
-                <Target size={17} />
-                View proof
-              </a>
-              <a className="secondary-action" href="mailto:edem07@gmail.com">
-                <Mail size={17} />
-                Start a conversation
-              </a>
+            <div className="target-roles" aria-label="Target roles">
+              <span>AI Transformation Program Manager</span><span>AI Operations Leader</span>
+              <span>Technical Program Manager</span><span>AI Product Operations</span>
             </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.15, duration: 0.7, ease: "easeOut" }}
-            className="grid gap-3"
-          >
-            <div className="portrait-panel">
-              <Image
-                src="/prince-cutout.png"
-                alt="Portrait of Prince Tsagli Jr."
-                width={420}
-                height={420}
-                priority
-                className="portrait-image"
-              />
-              <div className="portrait-ground" />
-              <div className="portrait-caption">
-                <span>Prince Tsagli Jr.</span>
-                <p>Operator-builder · AT&T Business · MBA</p>
-              </div>
+          </div>
+          <div className="hero-proof">
+            <div className="portrait-frame">
+              <div className="portrait-halo" />
+              <Image src="/prince-cutout.png" alt="Portrait of Prince Tsagli Jr." width={520} height={520} priority className="portrait-image" />
+              <div className="portrait-label"><span>Operator experience</span><strong>Business outcomes + shipped AI proof</strong></div>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
-              {proofMetrics.map((metric) => (
-                <div key={metric.label} className="metric-panel">
-                  <span>{metric.value}</span>
-                  <p>{metric.label}</p>
-                </div>
-              ))}
+            <div className="hero-stat-grid">
+              <div><strong>6</strong><span>enterprise AI agents deployed</span></div>
+              <div><strong>$550.8K</strong><span>annual cost avoidance</span></div>
+              <div><strong>12</strong><span>AI systems and agents shipped</span></div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      <section id="proof" className="section-wrap">
-        <div className="section-kicker">
-          <Radar size={15} />
-          Market-facing narrative
-        </div>
-        <div className="section-heading">
-          <h2>Not an AI tourist. An operator who turns ambiguity into an operating system.</h2>
-          <p>
-            The strongest AI roles are screening for governance, adoption, ROI, and cross-functional execution. This
-            portfolio is built around that exact signal.
-          </p>
-        </div>
-        <div className="grid gap-4 md:grid-cols-3">
-          {transformationStack.map((item) => {
-            const Icon = item.icon;
-            return (
-              <article key={item.title} className="signal-panel">
-                <Icon className="panel-icon" size={26} />
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </article>
-            );
+      <section className="outcome-ribbon" aria-label="Selected professional outcomes">
+        <div className="outcome-intro"><span>Verified work history</span><p>Selected results from the current resume</p></div>
+        {outcomes.map((item) => <div className="outcome-item" key={item.source}><strong>{item.value}</strong><p>{item.label}</p><span>{item.source}</span></div>)}
+      </section>
+
+      <section className="section-wrap" aria-labelledby="positioning-title">
+        <SectionIntro icon={<Target size={15} />} kicker="Positioning" title="The bridge between strategy decks and working systems." id="positioning-title">
+          The differentiator is not tool familiarity. It is the ability to frame the decision, align the people, build the control layer, ship the workflow, and measure what changed.
+        </SectionIntro>
+        <div className="lane-grid">
+          {roleLanes.map((lane) => {
+            const Icon = lane.icon;
+            return <article className="lane-card" key={lane.title}><Icon size={25} /><h3>{lane.title}</h3><p>{lane.text}</p><span>{lane.proof}</span></article>;
           })}
         </div>
       </section>
 
-      <section className="section-wrap">
-        <div className="section-kicker">
-          <Layers3 size={15} />
-          Flagship proof lanes
+      <section id="enterprise-ai" className="section-wrap" aria-labelledby="enterprise-title">
+        <SectionIntro icon={<Bot size={15} />} kicker="Enterprise AI portfolio" title="Six AI agents delivered inside AT&T Sales Planning." id="enterprise-title">
+          Designed and deployed with Microsoft Copilot Studio, SharePoint, and Responsible AI governance principles across the GES organization. Each agent solves a named operating problem and carries tracked business value. These are internal enterprise systems, so the work is documented here rather than publicly linked.
+        </SectionIntro>
+
+        <div className="impact-band" aria-label="Enterprise AI portfolio impact">
+          {enterpriseImpact.map((item) => <div key={item.label}><strong>{item.value}</strong><span>{item.label}</span></div>)}
         </div>
-        <div className="case-grid">
-          {caseStudies.map((item, index) => (
-            <article key={item.title} className="case-panel">
-              <div className="flex items-start justify-between gap-4">
-                <span className="case-index">0{index + 1}</span>
-                <span className="case-status">{item.status}</span>
+
+        <div className="agent-grid">
+          {enterpriseAgents.map((agent, index) => (
+            <article className={`agent-card${agent.featured ? " agent-card-featured" : ""}`} key={agent.name}>
+              <div className="system-card-topline"><span className="system-index">0{index + 1}</span><span className="agent-org">{agent.org}</span><span className="system-stage">{agent.stage}</span></div>
+              <p className="system-type">{agent.type}</p><h3>{agent.name}</h3>
+              <dl className="proof-definition">
+                <div><dt>Business challenge</dt><dd>{agent.challenge}</dd></div>
+                <div><dt>Solution</dt><dd>{agent.solution}</dd></div>
+              </dl>
+              <div className="evidence-block"><span>Impact</span><ul>{agent.impact.map((item) => <li key={item}><CheckCircle2 size={15} /> {item}</li>)}</ul></div>
+              <div className="system-footer">
+                <div className="stack-chips" aria-label={`${agent.name} technology stack`}>{agent.stack.map((item) => <span key={item}>{item}</span>)}</div>
               </div>
-              <h3>{item.title}</h3>
-              <p className="case-signal">{item.signal}</p>
-              <p className="case-detail">{item.detail}</p>
-              <p className="case-metric">
-                <TrendingUp size={15} aria-hidden />
-                {item.metric}
-              </p>
+            </article>
+          ))}
+        </div>
+
+        <div className="exec-summary">
+          <div>
+            <span className="section-kicker"><FileCheck2 size={15} /> Executive summary</span>
+            <p>Designed and deployed six AI-powered business solutions using Microsoft Copilot Studio, SharePoint, and Responsible AI governance principles—delivering $550,800 in annual cost avoidance, accelerated onboarding, standardized knowledge management, automated executive reporting, improved employee self-service, and an enterprise-ready AI architecture that turns operational knowledge into scalable business intelligence.</p>
+          </div>
+          <div className="competency-block">
+            <span>Core competencies demonstrated</span>
+            <div className="competency-chips">{coreCompetencies.map((item) => <span key={item}>{item}</span>)}</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="systems" className="section-wrap" aria-labelledby="systems-title">
+        <SectionIntro icon={<Layers3 size={15} />} kicker="Independent builds" title="Proof you can inspect—not a list of tools." id="systems-title">
+          Each case shows the problem, system boundary, implementation choices, and evidence available today. Public links are included where the work is shareable.
+        </SectionIntro>
+        <div className="system-grid">
+          {systems.map((system, index) => (
+            <article className={`system-card${system.featured ? " system-card-featured" : ""}`} key={system.name}>
+              <div className="system-card-topline"><span className="system-index">0{index + 1}</span><span className="system-stage">{system.stage}</span></div>
+              <p className="system-type">{system.type}</p><h3>{system.name}</h3><p className="system-summary">{system.summary}</p>
+              <dl className="proof-definition"><div><dt>Problem</dt><dd>{system.problem}</dd></div><div><dt>What I built</dt><dd>{system.built}</dd></div></dl>
+              <div className="evidence-block"><span>Evidence</span><ul>{system.evidence.map((item) => <li key={item}><CheckCircle2 size={15} /> {item}</li>)}</ul></div>
+              <div className="system-footer">
+                <div className="stack-chips" aria-label={`${system.name} technology stack`}>{system.stack.map((item) => <span key={item}>{item}</span>)}</div>
+                {(system.live || system.repo) && <div className="system-links">
+                  {system.live && <a href={system.live} target="_blank" rel="noreferrer">Live <ExternalLink size={14} /></a>}
+                  {system.repo && <a href={system.repo} target="_blank" rel="noreferrer">Code <Code2 size={14} /></a>}
+                </div>}
+              </div>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="section-wrap grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-        <div>
-          <div className="section-kicker">
-            <CalendarClock size={15} />
-            Weekly AI market signal brief
-          </div>
-          <h2 className="compact-heading">Automated market intelligence that turns AI noise into a weekly operating brief.</h2>
-          <p className="body-copy">
-            Career Compound Engine researches enterprise AI adoption, role language, governance patterns, tooling shifts,
-            and operator-builder proof, then converts that signal into concise briefs and next actions.
-          </p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a className="secondary-action" href="https://github.com/edem007/career-compound-engine" target="_blank">
-              <Code2 size={17} />
-              View engine
-            </a>
-          </div>
-        </div>
-        <div className="stack-list lg:pt-12">
-          {weeklySignal.map((item) => (
-            <div key={item} className="stack-row">
-              <CheckCircle2 size={19} />
-              <p>{item}</p>
-            </div>
+      <section id="work" className="section-wrap" aria-labelledby="work-title">
+        <SectionIntro icon={<Building2 size={15} />} kicker="Professional track record" title="A business operator before—and alongside—the AI portfolio." id="work-title">
+          This work history is the foundation: commercial accountability, data fluency, cross-functional leadership, and process change under real operating constraints.
+        </SectionIntro>
+        <div className="experience-list">
+          {experience.map((job, index) => (
+            <article className="experience-row" key={`${job.company}-${job.period}`}>
+              <div className="experience-marker"><span>{String(index + 1).padStart(2, "0")}</span></div>
+              <div className="experience-heading"><p>{job.period}</p><h3>{job.company}</h3><strong>{job.role}</strong><span><MapPin size={13} /> {job.location}</span></div>
+              <div className="experience-body"><p>{job.summary}</p><div className="result-callout"><TrendingUp size={17} /><span><small>Documented result</small>{job.result}</span></div></div>
+              <div className="experience-transfer"><span>AI-role transfer</span><p>{job.transfer}</p></div>
+            </article>
           ))}
         </div>
       </section>
 
-      <section className="section-wrap">
-        <div className="section-kicker">
-          <BarChart3 size={15} />
-          AI operating intelligence dashboard
-        </div>
-        <div className="dashboard-shell">
-          <div>
-            <h2 className="compact-heading">A practical cockpit for enterprise AI execution.</h2>
-            <p className="body-copy">
-              The dashboard model connects market signal, adoption metrics, governance checkpoints, workflow automation,
-              and executive reporting into one operating view.
-            </p>
-          </div>
-          <div className="dashboard-grid">
-            {dashboardSignals.map((item) => (
-              <div key={item.label} className="dashboard-tile">
-                <span>{item.label}</span>
-                <strong>{item.value}</strong>
-                <p>{item.tone}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-wrap grid gap-10 lg:grid-cols-[1fr_0.9fr]">
-        <div>
-          <div className="section-kicker">
-            <Code2 size={15} />
-            Public proof shelf
-          </div>
-          <h2 className="compact-heading">A curated proof shelf for AI transformation work.</h2>
-          <p className="body-copy">
-            Prince combines enterprise operating experience with shipped AI systems, automation workflows, and product
-            builds that show how AI can move from idea to governed execution.
-          </p>
-          <div className="mt-7 grid gap-3">
-            {proofShelf.map((move) => (
-              <div key={move} className="proof-row">
-                <ArrowUpRight size={17} />
-                <p>{move}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="cert-panel lg:mt-[7.5rem]">
-          <div className="mb-5 flex items-center gap-3">
-            <BadgeCheck className="panel-icon" size={24} />
-            <h3>Credential surface</h3>
-          </div>
-          <div className="cert-chips">
-            {certifications.map((cert) => (
-              <span key={cert}>{cert}</span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-wrap pb-20">
-        <div className="cta-band">
-          <div>
-            <div className="section-kicker">
-              <BriefcaseBusiness size={15} />
-              Target role signal
+      <section id="method" className="method-shell" aria-labelledby="method-title">
+        <div className="section-wrap method-inner">
+          <div className="method-copy">
+            <span className="section-kicker"><ShieldCheck size={15} /> Operating method</span>
+            <h2 id="method-title">AI transformation needs a control system, not a demo day.</h2>
+            <p>My delivery model connects strategy, governance, implementation, and adoption: explicit decisions, bounded automation, observable state, and measurable value.</p>
+            <div className="method-principles">
+              <span><FileCheck2 size={16} /> Human accountability at consequential decisions</span>
+              <span><Radar size={16} /> Observable state and honest failure reporting</span>
+              <span><Network size={16} /> Clear ownership across people, model, and system</span>
+              <span><Wrench size={16} /> Small reversible changes with verification gates</span>
             </div>
-            <h2>AI Transformation PM · Enterprise Ops Leader · Copilot enablement, forecasting systems, and AI operating model execution</h2>
           </div>
-          <div className="cta-actions">
-            <a className="primary-action" href="mailto:edem07@gmail.com">
-              <Mail size={17} />
-              Contact Prince
-            </a>
-            <a className="secondary-action" href="https://github.com/edem007/tys-table" target="_blank">
-              <Code2 size={17} />
-              TYS Table
-            </a>
-            <a className="secondary-action" href="https://github.com/edem007/career-compound-engine" target="_blank">
-              <FileText size={17} />
-              Career Engine
-            </a>
-          </div>
+          <div className="method-steps">{operatingModel.map(([step, title, text]) => <article key={step}><span>{step}</span><div><h3>{title}</h3><p>{text}</p></div></article>)}</div>
         </div>
+      </section>
+
+      <section className="section-wrap" aria-labelledby="matrix-title">
+        <SectionIntro icon={<Sparkles size={15} />} kicker="Evidence matrix" title="The same capabilities show up at work and in the build portfolio." id="matrix-title">
+          The technical portfolio is not disconnected experimentation. It extends a long-standing operating pattern into modern AI systems.
+        </SectionIntro>
+        <div className="matrix-wrap">
+          <div className="matrix-row matrix-head" aria-hidden="true"><span>Capability</span><span>Enterprise evidence</span><span>Build evidence</span></div>
+          {capabilityMatrix.map(([capability, work, build]) => <div className="matrix-row" key={capability}><strong>{capability}</strong><p>{work}</p><p>{build}</p></div>)}
+        </div>
+      </section>
+
+      <section id="credentials" className="section-wrap credentials-grid" aria-labelledby="credentials-title">
+        <div><span className="section-kicker"><GraduationCap size={15} /> Education & credentials</span><h2 id="credentials-title">Business depth, delivery discipline, and continuous AI learning.</h2><p className="credentials-copy">Formal business education and enterprise delivery experience are paired with current, applied learning in Copilot, agent systems, workflow automation, and AI/ML problem framing.</p></div>
+        <div className="credential-list">{credentials.map((item) => <div key={item}><BadgeCheck size={18} /><span>{item}</span></div>)}</div>
+      </section>
+
+      <section className="section-wrap closing-wrap">
+        <div className="closing-card">
+          <div><span className="section-kicker"><Mail size={15} /> Start a conversation</span><h2>Looking for an operator who can align the room—and build the proof?</h2><p>I’m focused on AI transformation, technical program leadership, AI operations, and product-operations roles where outcomes, governance, and hands-on execution matter.</p></div>
+          <div className="closing-actions"><a className="primary-action" href="mailto:edem07@gmail.com">Email Prince <ArrowUpRight size={17} /></a><a className="secondary-action" href="https://www.linkedin.com/in/prince-tsagli-mba-a1087335/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={16} /></a><a className="secondary-action" href="https://github.com/edem007" target="_blank" rel="noreferrer">GitHub <Code2 size={16} /></a></div>
+        </div>
+        <footer><span>Prince Tsagli Jr. · Irving, Texas</span><span>Enterprise operator · AI systems builder · MBA</span></footer>
       </section>
     </main>
   );
 }
+
+function SectionIntro({ icon, kicker, title, id, children }: { icon: React.ReactNode; kicker: string; title: string; id: string; children: React.ReactNode }) {
+  return <div className="section-intro split-intro"><div><span className="section-kicker">{icon} {kicker}</span><h2 id={id}>{title}</h2></div><p>{children}</p></div>;
+}
+
