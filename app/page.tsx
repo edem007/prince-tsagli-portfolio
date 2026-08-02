@@ -17,7 +17,7 @@ export default function Home() {
         <div className="hero-scrim" />
         <nav className="site-nav" aria-label="Primary navigation">
           <a className="identity" href="#top" aria-label="Prince Tsagli Jr. — home">
-            <span className="identity-mark" aria-hidden="true">PT</span>
+            <Image src="/prince-headshot.jpg" alt="Prince Tsagli Jr." width={40} height={40} className="nav-avatar" />
             <span><strong>Prince Tsagli Jr.</strong><small>AI operator-builder</small></span>
           </a>
           <div className="nav-links">

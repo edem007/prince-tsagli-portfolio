@@ -73,7 +73,7 @@ a, button { -webkit-tap-highlight-color: transparent; }
   backdrop-filter: blur(22px);
 }
 .identity { display: inline-flex; align-items: center; gap: .7rem; width: fit-content; }
-.identity-mark { display: grid; place-items: center; width: 38px; height: 38px; border: 1px solid rgba(103,232,249,.35); border-radius: 50%; background: rgba(103,232,249,.09); color: var(--cyan-bright); font-family: var(--font-geist-mono), monospace; font-size: .72rem; font-weight: 600; letter-spacing: .04em; }
+.nav-avatar { border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(103,232,249,.35); }
 .identity span { display: grid; gap: .1rem; }
 .identity strong { font-size: .85rem; font-weight: 620; letter-spacing: -.01em; }
 .identity small { color: var(--faint); font-family: var(--font-geist-mono), monospace; font-size: .61rem; letter-spacing: .09em; text-transform: uppercase; }
