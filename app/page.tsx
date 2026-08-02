@@ -17,7 +17,7 @@ export default function Home() {
         <div className="hero-scrim" />
         <nav className="site-nav" aria-label="Primary navigation">
           <a className="identity" href="#top" aria-label="Prince Tsagli Jr. — home">
-            <Image src="/prince-headshot.jpg" alt="Prince Tsagli Jr." width={40} height={40} className="nav-avatar" />
+            <span className="identity-mark" aria-hidden="true">PT</span>
             <span><strong>Prince Tsagli Jr.</strong><small>AI operator-builder</small></span>
           </a>
           <div className="nav-links">
@@ -41,17 +41,11 @@ export default function Home() {
               <span>Technical Program Manager</span><span>AI Product Operations</span>
             </div>
           </div>
-          <div className="hero-proof">
-            <div className="portrait-frame">
-              <div className="portrait-halo" />
-              <Image src="/prince-cutout.png" alt="Portrait of Prince Tsagli Jr." width={520} height={520} priority className="portrait-image" />
-              <div className="portrait-label"><span>Operator experience</span><strong>Business outcomes + shipped AI proof</strong></div>
-            </div>
-            <div className="hero-stat-grid">
-              <div><strong>6</strong><span>enterprise AI agents deployed</span></div>
-              <div><strong>$550.8K</strong><span>annual cost avoidance</span></div>
-              <div><strong>12</strong><span>AI systems and agents shipped</span></div>
-            </div>
+          <div className="hero-stat-grid">
+            <div><strong>6</strong><span>enterprise AI agents deployed</span></div>
+            <div><strong>$550.8K</strong><span>annual cost avoidance</span></div>
+            <div><strong>12</strong><span>AI systems and agents shipped</span></div>
+            <div><strong>10+</strong><span>years in enterprise operations</span></div>
           </div>
         </div>
       </section>
