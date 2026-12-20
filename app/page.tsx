@@ -118,14 +118,25 @@ export default function Home() {
               <div className="evidence-block"><span>Evidence</span><ul>{system.evidence.map((item) => <li key={item}><CheckCircle2 size={15} /> {item}</li>)}</ul></div>
               <div className="system-footer">
                 <div className="stack-chips" aria-label={`${system.name} technology stack`}>{system.stack.map((item) => <span key={item}>{item}</span>)}</div>
-                {(system.live || system.repo) && <div className="system-links">
-                  {system.live && <a href={system.live} target="_blank" rel="noreferrer">Live <ExternalLink size={14} /></a>}
+                {(system.live || system.repo || system.demoHref) && <div className="system-links">
+                  {system.live && <a href={system.live} target="_blank" rel="noreferrer">{system.liveLabel ?? "Live"} <ExternalLink size={14} aria-hidden="true" /></a>}
+                  {system.demoHref && <a href={system.demoHref}>Staffing intake demo <ArrowRight size={14} aria-hidden="true" /></a>}
                   {system.repo && <a href={system.repo} target="_blank" rel="noreferrer">Code <Code2 size={14} /></a>}
                 </div>}
               </div>
             </article>
           ))}
         </div>
+        <article id="nexlev-staffing-demo" className="staffing-demo" aria-labelledby="staffing-demo-title" tabIndex={-1}>
+          <p className="staffing-demo-label">NexLev demo · Fictional data</p>
+          <h3 id="staffing-demo-title">From a staffing inbox to a recruiter queue</h3>
+          <p>This Microsoft 365 simulation shows how a staffing team could turn an emailed job order into a task with a named owner. Power Automate checks the Outlook intake for required fields, a reviewer approves complete orders in Teams, and SharePoint records the decision and the recruiting owner.</p>
+          <dl className="staffing-demo-outcomes">
+            <div><dt>Approved: Irving fiber technician</dt><dd>The order has the required details. A reviewer approves it in Teams, then the workflow assigns a recruiting owner and records the approval in SharePoint.</dd></div>
+            <div><dt>Held: Dallas field technician</dt><dd>The bill rate is missing. The order stays in the exception log. No recruiter is assigned and no client email is sent.</dd></div>
+          </dl>
+          <p className="staffing-demo-note">Illustrative demo only. No client data, live Microsoft 365 connections, or measured client results.</p>
+        </article>
       </section>
 
       <section id="work" className="section-wrap" aria-labelledby="work-title">

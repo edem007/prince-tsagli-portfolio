@@ -171,6 +171,8 @@ export const systems = [
     evidence: ["Real form submission → full pipeline → approval → client inbox verified end to end", "Seven coordinated stages from intake through packaging", "Self-healing runtime with observable, honest delivery state"],
     stack: ["Python", "Claude", "Flask", "SQLite", "Netlify", "Zoho SMTP"],
     live: "https://nexlev.co",
+    liveLabel: "NexLev Microsoft 365 workflow automation",
+    demoHref: "#nexlev-staffing-demo",
     repo: "https://github.com/edem007/nexlev-engine",
     featured: true,
   },

@@ -234,9 +234,20 @@ a, button { -webkit-tap-highlight-color: transparent; }
 .system-footer { margin-top: auto; padding-top: 1.5rem; }
 .stack-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
 .stack-chips span { padding: .32rem .55rem; font-size: .58rem; }
-.system-links { display: flex; gap: .55rem; margin-top: 1rem; }
+.system-links { display: flex; flex-wrap: wrap; gap: .45rem .85rem; margin-top: 1rem; }
 .system-links a { display: inline-flex; align-items: center; gap: .35rem; color: #fff; font-size: .72rem; font-weight: 650; }
+.system-links a svg { flex: 0 0 auto; }
 .system-links a:hover { color: var(--cyan); }
+
+.staffing-demo { margin-top: 1rem; padding: clamp(1.15rem, 3vw, 2rem); scroll-margin-top: 1.25rem; border: 1px solid rgba(103,232,249,.24); border-radius: 19px; background: radial-gradient(65% 100% at 100% 0, rgba(103,232,249,.08), transparent 75%), var(--surface); }
+.staffing-demo-label { margin: 0 0 .65rem; color: var(--cyan); font-family: var(--font-geist-mono), monospace; font-size: .67rem; letter-spacing: .09em; text-transform: uppercase; }
+.staffing-demo h3 { margin: 0 0 .7rem; color: #fff; font-size: clamp(1.4rem, 3vw, 1.9rem); letter-spacing: -.035em; line-height: 1.2; }
+.staffing-demo > p:not(.staffing-demo-label) { max-width: 74ch; margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+.staffing-demo-outcomes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: .65rem; margin: 1.15rem 0; }
+.staffing-demo-outcomes div { padding: .85rem 1rem; border: 1px solid var(--line); border-radius: 12px; background: rgba(7,10,15,.45); }
+.staffing-demo-outcomes dt { color: var(--text); font-weight: 650; font-size: .85rem; }
+.staffing-demo-outcomes dd { margin: .35rem 0 0; color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.staffing-demo > .staffing-demo-note:not(.staffing-demo-label) { color: var(--cyan-bright); font-size: .8rem; }
 
 .experience-list { border-top: 1px solid var(--line); }
 .experience-row { display: grid; grid-template-columns: 54px 1fr 1.35fr .9fr; gap: 1.6rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
