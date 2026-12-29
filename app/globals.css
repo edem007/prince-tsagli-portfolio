@@ -110,4 +110,5 @@ h3{font-size:1.15rem}
  .pipe i{left:-4px;top:0;animation-name:travel-y}
  .panel{padding:14px}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+/* The workflow diagrams are the content, so they keep moving on phones with reduced motion or power saving on. Only the large background drift and smooth scrolling stop. */
+@media(prefers-reduced-motion:reduce){.glow,.halo{animation:none!important}html{scroll-behavior:auto!important}}
