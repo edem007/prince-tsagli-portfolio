@@ -30,7 +30,7 @@ export default function Home() {
           <div className="hero-copy">
             <div className="eyebrow"><span className="status-dot" /> Irving / Dallas, Texas · Open to AI leadership roles</div>
             <h1>I turn operational complexity into <em>AI systems people can trust.</em></h1>
-            <p className="hero-lede">Lead Strategic Sales Planning Manager and AI transformation leader. Six Copilot Studio agents deployed at AT&amp;T—$550.8K in annual cost avoidance—alongside a personally shipped portfolio of agentic workflows, decision systems, and AI-enabled products.</p>
+            <p className="hero-lede">Lead Strategic Sales Planning Manager and AI transformation leader. Six Copilot Studio agents deployed at AT&amp;T (the SharePoint process knowledge agent alone: $550.8K in annual cost avoidance), alongside a personally shipped portfolio of agentic workflows, decision systems, and AI-enabled products.</p>
             <div className="hero-actions">
               <a className="primary-action" href="#enterprise-ai">Review the proof <ArrowRight size={17} /></a>
               <a className="secondary-action" href="https://www.linkedin.com/in/prince-tsagli-mba-a1087335/" target="_blank" rel="noreferrer">LinkedIn <ExternalLink size={16} /></a>
