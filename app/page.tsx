@@ -23,7 +23,7 @@ const builds = [
 const roles = [
   ["2018 to now", "AT&T", "Strategic Sales Planning Manager", "AI transformation in sales planning, after client services and federal order management. Task fallout down 15%."],
   ["2016 to 2018", "PJ&T Inc.", "Business Consultant", "$65K in revenue in three months, 15% better conversion, 20% better on-time delivery."],
-  ["2015 to 2016", "Mercer Valve", "Senior Business Analyst", "Reporting cycle time down 60%."],
+  ["2015 to 2017", "Mercer Valve", "Senior Business Analyst", "Reporting cycle time down 60%."],
   ["2014", "APMEX", "Senior Business Analyst", "Pricing tools worth $200K in monthly sales impact."],
   ["2012 to 2014", "Group 1 Automotive", "Manager Development Program", "Led a five-person sales team. Weekly sales up 30%."],
 ];
