@@ -12,7 +12,7 @@ const agents = [
 ];
 
 const builds = [
-  { name: "NexLev", text: "Website intake to a finished career package through a seven-stage AI pipeline, with human approval before delivery.", stack: "Python, Claude, Flask", live: "https://nexlev.co/" },
+  { name: "NexLev", text: "Website intake to a finished career package through a seven-stage AI pipeline, with human approval before delivery.", stack: "Claude", live: "https://nexlev.co/" },
   { name: "PRINCE OS", text: "A private command center that connects goals, money signals and weekly review.", stack: "Next.js, Supabase, TypeScript", live: "https://princeos.net/" },
   { name: "Ty\u2019s Table", text: "Banks money each time you cook at home, then helps you spend it on a memorable meal out.", stack: "Next.js, Supabase, Stripe", live: "https://prince-ai-projects-murex.vercel.app/", code: "https://github.com/edem007/tys-table" },
   { name: "Career Compound Engine", text: "Seven workflows for content, role readiness and applications, with approval before anything is posted.", stack: "n8n, Claude, Notion, Airtable" },
